@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Join Our Team</h1>
+        <p>Start your journey with LBK Transport LLC today.</p>
+    </div>
+</section>
+
+<section class="form-section">
+    <div class="container">
+        <form method="POST" class="application-form">
+            
+            <div class="form-card">
+                <h3><i class="fas fa-user"></i> Basic Information</h3>
+                <div class="form-grid">
+                    <input type="text" name="name" placeholder="Full Name" required>
+                    <input type="tel" name="phone" placeholder="Phone Number" required>
+                    <input type="email" name="email" placeholder="Email Address" required>
+                    <input type="text" name="location" placeholder="City & State">
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h3><i class="fas fa-id-card"></i> License & Experience</h3>
+                <div class="form-grid">
+                    <input type="text" name="cdl_class" placeholder="CDL Class (A/B)">
+                    <input type="text" name="experience" placeholder="Years of Experience">
+                    <input type="text" name="cdl_number" placeholder="CDL License Number">
+                    <select name="work_auth">
+                        <option value="" disabled selected>Authorized to work in US?</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h3><i class="fas fa-clipboard-check"></i> Safety & Consent</h3>
+                <textarea name="work_history" placeholder="Brief Work History (Last 3 years)"></textarea>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="consent" required>
+                    <label for="consent">I consent to a background check and certify that all information is correct.</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-large">Submit Application</button>
+        </form>
+    </div>
+</section>
+
+<style>
+    .page-header { background: #0d1b2a; padding: 60px 0; text-align: center; border-bottom: 1px solid #1a2e44; }
+    .form-section { padding: 60px 0; background: #071018; }
+    .application-form { max-width: 800px; margin: 0 auto; }
+    .form-card { background: #0d1b2a; padding: 30px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #1a2e44; }
+    .form-card h3 { margin-bottom: 20px; color: #007bff; font-size: 1.2rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    input, select, textarea { 
+        width: 100%; padding: 12px; background: #1a2e44; border: 1px solid #2d4a6d; 
+        color: white; border-radius: 4px; font-size: 1rem;
+    }
+    textarea { min-height: 120px; margin-top: 10px; }
+    .checkbox-group { margin-top: 20px; display: flex; gap: 10px; align-items: flex-start; color: #a0aec0; }
+    .btn-large { width: 100%; justify-content: center; padding: 18px; font-size: 1.1rem; }
+    
+    @media (max-width: 600px) {
+        .form-grid { grid-template-columns: 1fr; }
+    }
+</style>
+{% endblock %}
